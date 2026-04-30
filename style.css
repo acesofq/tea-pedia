@@ -19,20 +19,24 @@ body {
     color: #d2691e;
 }
 
-nav ul li a {
+
+nav ul li a, .back-home {
     font-weight: bold;
     text-transform: uppercase;
-    border-bottom: 2px transparent;
+    border-bottom: 2px solid transparent; 
     transition: 0.3s;
+    text-decoration: none; 
+    display: inline-block; 
 }
 
-nav ul li a:hover {
+nav ul li a:hover, .back-home:hover {
     border-bottom: 2px solid #8b4513;
+    color: #ff4500;
 }
 
 dl > dt {
-    font-size: 1.2em;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    font-size: 1.3em;
+    text-shadow: 1px 1px 2px rgba(37, 36, 36, 0.1);
 }
 
 h2 + p {
@@ -96,4 +100,136 @@ dt {
 dd {
     margin-left: 20px;
     font-style: italic;
+}
+/* =========================================
+   ЛАБОРАТОРНА 5: ПСЕВДОКЛАСИ ДЛЯ ПОСИЛАНЬ 
+   ========================================= */
+/* Видаляємо твоє старе правило "a { color: #ff4800... }" і замінюємо на це: */
+a:link {
+    color: #8b4513; /* Звичайне посилання */
+    text-decoration: none;
+}
+a:visited {
+    color: #556b2f; /* Відвідане посилання (оливкове) */
+}
+a:hover {
+    color: #ff4500; /* При наведенні мишки (оранжеве) */
+    text-decoration: underline; /* Додаємо підкреслення */
+}
+a:active {
+    color: red; /* У момент кліку (червоне) */
+}
+
+
+/* =========================================
+   ЛАБОРАТОРНА 5: :FIRST-CHILD ТА ПСЕВДОЕЛЕМЕНТИ
+   ========================================= */
+/* Виділяємо перший пункт меню (first-child) */
+nav ul li:first-child a {
+    font-size: 1.2em;
+    color: #d2691e;
+}
+
+/* =========================================
+   ЛАБОРАТОРНА 5: ПСЕВДОЕЛЕМЕНТИ (Іконки)
+   ========================================= */
+
+
+h2::after {
+    content: "";              
+    display: block;           
+    width: 100px;             
+    height: 3px;              
+    background-color: #d2691e;
+    margin: 10px auto 0;      
+    border-radius: 2px;       
+}
+
+h2::before {
+    content: "";              
+    display: block;           
+    width: 60px;              
+    height: 3px;              
+    background-color: #d2691e;
+    margin: 10px auto 0;      
+    border-radius: 2px;       
+}
+/* =========================================
+   ЛАБОРАТОРНА 5: ОБТІКАННЯ (FLOAT) ТА БЛОКИ
+   ========================================= */
+.info-block {
+    margin-bottom: 20px;
+    overflow: hidden; /* Щоб блок не "зламався" через float */
+}
+
+.float-image {
+    float: left; 
+    margin-right: 20px; /* Трохи збільшив відступ від тексту */
+    margin-bottom: 10px;
+    width: 350px;       /* Збільшили картинку (було 200px) */
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   ЛАБОРАТОРНА 5: ПОЗИЦІОНУВАННЯ (POSITION)
+   ========================================= */
+/* 1. Відносне (Relative) та Абсолютне (Absolute) */
+.promo-box {
+    position: relative; /* Батько стає точкою відліку */
+    background-color: #ffe4b5;
+    padding: 20px;
+    margin: 30px 0;
+    border: 2px dashed #8b4513;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.badge {
+    position: absolute;
+    top: -15px;
+    left: 20px; /* Перенесли на лівий бік */
+    background-color: #556b2f;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.2); /* Тінь для краси */
+}
+
+/* 2. Фіксоване (Fixed) */
+#back-to-top {
+    position: fixed; /* Прибиваємо цвяхами до екрана */
+    bottom: 30px;    /* 30 пікселів від нижнього краю екрана */
+    right: 30px;     /* 30 пікселів від правого краю екрана */
+    background-color: #8b4513;
+    color: white !important;
+    padding: 10px 15px;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+#back-to-top:hover {
+    background-color: #d2691e;
+    text-decoration: none;
+}
+/* =========================================
+   ДОДАТКОВЕ ОФОРМЛЕННЯ (КАРТКИ КОНТЕНТУ)
+   ========================================= */
+.content-box {
+    background-color: #fff2ac;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(139, 69, 19, 0.1);
+    border-left: 6px solid #d2691e;
+}
+
+.tea-card {
+    background-color: rgb(255, 241, 177);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    border: 1px solid #e0d0b8;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
