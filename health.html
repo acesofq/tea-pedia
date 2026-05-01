@@ -8,6 +8,23 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body >
+    <body>
+    <script>
+        let desiredEffect = prompt("Який ефект від чаю ви шукаєте сьогодні? (наприклад: бадьорість, розслаблення, концентрація)", "бадьорість");
+        
+        if (desiredEffect) {
+            let isReady = confirm(`Ви шукаєте ефект: ${desiredEffect}. Бажаєте дізнатися, який пуер допоможе цього досягти?`);
+            
+            if (isReady) {
+                alert("Чудово! Ознайомтеся з корисними властивостями різних видів чаю у цій статті.");
+            } else {
+                alert("Не проблема, просто насолоджуйтесь читанням нашої енциклопедії.");
+            }
+        }
+        
+        document.write("<div style='text-align: center; color: #556b2f; padding: 10px; font-style: italic; background-color: #f9f5eb; border-bottom: 1px solid #e0d8c3;'> Медична довідка: Чай — це напій здоров'я, але пам'ятайте про міру.</div>");
+    </script>
+    
     <h1 id="start">Користь та вплив пуеру</h1>
     <p><a href="index.html" class="back-home">На головну</a></p>
     <h2>Чому пуер вважається корисним?</h2>

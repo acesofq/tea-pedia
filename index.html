@@ -25,14 +25,16 @@
     </div>
 
     <hr>
-    <p style="background-color: #fffd9b; padding: 10px; border-left: 5px solid #8b4513;">Чай — це дивовижний напій, який поєднує в собі тисячолітню історію та неймовірне розмаїття смаків. Наша енциклопедія допоможе вам зануритися у світ справжнього <span class="highlight-text">китайського чаю</span>, де кожен листок має свою історію.</p>
+    <p>Чай — це дивовижний напій, який поєднує в собі тисячолітню історію та неймовірне розмаїття смаків. Наша енциклопедія допоможе вам зануритися у світ справжнього <span class="highlight-text">китайського чаю</span>, де кожен листок має свою історію.</p>
     <p>Особливу увагу ми приділяємо <span class="highlight-text", id="highlight-text">пуерам</span>. Це унікальна категорія чаю, яка проходить процес ферментації та може зберігатися десятиліттями, стаючи лише кращою з кожним роком.</p>
     <p>Ви можете дізнатися більше про загальну культуру чаю на <a href="https://uk.wikipedia.org/wiki/Чай" target="_blank">Вікіпедії</a>.</p>
     <p>Якщо вас цікавить саме чорний пуер, перейдіть до розділу <a href="varieties.html#shu">Опис Шу Пуеру</a> на сторінці видів.</p>
-        <div class="promo-box">
-        <span class="badge">Цікавий факт</span>
-        <p>Найстарішому чайному дереву у китайській провінції Юньнань понад 3200 років, і воно досі живе та дає листя для виготовлення пуеру!</p>
+    
+    <div class="promo-box">
+    <span class="badge">Цікавий факт</span>
+    <p>Найстарішому чайному дереву у китайській провінції Юньнань понад 3200 років, і воно досі живе та дає листя для виготовлення пуеру!</p>
     </div>
+    
     <hr>
     <h3>Словник чайних термінів</h3>
     <dl>
@@ -48,5 +50,28 @@
     </dl>
     <br>
     <a href="#start" id="back-to-top">Повернутися вгору</a>
+</body>
+
+    <div class="content-box" style="margin-top: 40px; border-top: 2px solid #8b4513; padding-top: 20px;">
+        <h2>Інтерактивний помічник майстра</h2>
+        <p>Скористайтеся нашими інструментами для ідеального чаювання:</p>
+        
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+            <button onclick="calculateBrewingTime()" style="padding: 8px 15px; cursor: pointer; background-color: #8b4513; color: white; border: none; border-radius: 4px;">⏱ Помічник заварювання</button>
+            <button onclick="compareTeas()" style="padding: 8px 15px; cursor: pointer; background-color: #8b4513; color: white; border: none; border-radius: 4px;">⚖️ Порівняти назви</button>
+            <button onclick="meditationMode()" style="padding: 8px 15px; cursor: pointer; background-color: #556b2f; color: white; border: none; border-radius: 4px;">🧘‍♂️ Темний режим </button>
+            <button onclick="goToShop()" style="padding: 8px 15px; cursor: pointer; background-color: #d2691e; color: white; border: none; border-radius: 4px;">🛒 Магазин чаю</button>
+            <button onclick="manageFacts()" style="padding: 8px 15px; cursor: pointer; background-color: #2f4f4f; color: white; border: none; border-radius: 4px;">💡 Дізнатися цікавий факт</button>            <button onclick="showDeveloperInfo('Коряк', 'Давид')" style="padding: 8px 15px; cursor: pointer; background-color: #ccc; color: black; border: none; border-radius: 4px;">👤 Про автора</button>
+        </div>
+
+        <div id="tea-facts-box" class="promo-box" style="margin-top: 20px; min-height: 100px;">
+            <h3 id="facts-header">Цікаві факти про чай</h3>
+            <ul id="facts-list" style="line-height: 1.8;">
+                <li id="empty-fact-msg">Натисніть кнопку вище, щоб відкрити перший факт.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script> 
 </body>
 </html>

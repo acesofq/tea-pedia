@@ -19,21 +19,6 @@ body {
     color: #d2691e;
 }
 
-
-nav ul li a, .back-home {
-    font-weight: bold;
-    text-transform: uppercase;
-    border-bottom: 2px solid transparent; 
-    transition: 0.3s;
-    text-decoration: none; 
-    display: inline-block; 
-}
-
-nav ul li a:hover, .back-home:hover {
-    border-bottom: 2px solid #8b4513;
-    color: #ff4500;
-}
-
 dl > dt {
     font-size: 1.3em;
     text-shadow: 1px 1px 2px rgba(37, 36, 36, 0.1);
@@ -49,12 +34,6 @@ h1, h2, h3 {
     color: #8b4513;
     text-align: center;
     text-transform: uppercase;
-}
-
-a {
-    color: #ff4800 !important;
-    text-decoration: none;
-    font-size: 18px;
 }
 
 table {
@@ -101,39 +80,44 @@ dd {
     margin-left: 20px;
     font-style: italic;
 }
-/* =========================================
-   ЛАБОРАТОРНА 5: ПСЕВДОКЛАСИ ДЛЯ ПОСИЛАНЬ 
-   ========================================= */
-/* Видаляємо твоє старе правило "a { color: #ff4800... }" і замінюємо на це: */
+
 a:link {
-    color: #8b4513; /* Звичайне посилання */
+    color: #8b4513; 
     text-decoration: none;
 }
 a:visited {
-    color: #556b2f; /* Відвідане посилання (оливкове) */
+    color: #556b2f; 
 }
 a:hover {
-    color: #ff4500; /* При наведенні мишки (оранжеве) */
-    text-decoration: underline; /* Додаємо підкреслення */
+    color: #ff4500; 
+    text-decoration: underline; 
 }
 a:active {
-    color: red; /* У момент кліку (червоне) */
+    color: red;
 }
 
 
-/* =========================================
-   ЛАБОРАТОРНА 5: :FIRST-CHILD ТА ПСЕВДОЕЛЕМЕНТИ
-   ========================================= */
-/* Виділяємо перший пункт меню (first-child) */
+nav ul li a, .back-home {
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent; 
+    transition: 0.3s;
+    text-decoration: none; 
+    display: inline-block; 
+}
+
+nav ul li a:hover, .back-home:hover {
+    border-bottom: 2px solid #8b4513;
+    color: #ff4500;
+}
+nav ul li a:active, .back-home:active {
+    color: red; 
+    border-bottom: 2px solid red;
+}
 nav ul li:first-child a {
     font-size: 1.2em;
     color: #d2691e;
 }
-
-/* =========================================
-   ЛАБОРАТОРНА 5: ПСЕВДОЕЛЕМЕНТИ (Іконки)
-   ========================================= */
-
 
 h2::after {
     content: "";              
@@ -154,29 +138,22 @@ h2::before {
     margin: 10px auto 0;      
     border-radius: 2px;       
 }
-/* =========================================
-   ЛАБОРАТОРНА 5: ОБТІКАННЯ (FLOAT) ТА БЛОКИ
-   ========================================= */
+
 .info-block {
     margin-bottom: 20px;
-    overflow: hidden; /* Щоб блок не "зламався" через float */
+    overflow: hidden; 
 }
 
 .float-image {
     float: left; 
-    margin-right: 20px; /* Трохи збільшив відступ від тексту */
+    margin-right: 20px; 
     margin-bottom: 10px;
-    width: 350px;       /* Збільшили картинку (було 200px) */
+    width: 350px;       
     border-radius: 8px;
 }
 
-
-/* =========================================
-   ЛАБОРАТОРНА 5: ПОЗИЦІОНУВАННЯ (POSITION)
-   ========================================= */
-/* 1. Відносне (Relative) та Абсолютне (Absolute) */
 .promo-box {
-    position: relative; /* Батько стає точкою відліку */
+    position: relative; 
     background-color: #ffe4b5;
     padding: 20px;
     margin: 30px 0;
@@ -188,20 +165,19 @@ h2::before {
 .badge {
     position: absolute;
     top: -15px;
-    left: 20px; /* Перенесли на лівий бік */
+    left: 20px; 
     background-color: #556b2f;
     color: white;
     padding: 5px 15px;
     border-radius: 20px;
     font-weight: bold;
-    box-shadow: 2px 2px 6px rgba(0,0,0,0.2); /* Тінь для краси */
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.2); 
 }
 
-/* 2. Фіксоване (Fixed) */
 #back-to-top {
-    position: fixed; /* Прибиваємо цвяхами до екрана */
-    bottom: 30px;    /* 30 пікселів від нижнього краю екрана */
-    right: 30px;     /* 30 пікселів від правого краю екрана */
+    position: fixed; 
+    bottom: 30px;    
+    right: 30px;     
     background-color: #8b4513;
     color: white !important;
     padding: 10px 15px;
@@ -213,9 +189,7 @@ h2::before {
     background-color: #d2691e;
     text-decoration: none;
 }
-/* =========================================
-   ДОДАТКОВЕ ОФОРМЛЕННЯ (КАРТКИ КОНТЕНТУ)
-   ========================================= */
+
 .content-box {
     background-color: #fff2ac;
     padding: 25px;
