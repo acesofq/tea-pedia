@@ -17,7 +17,7 @@
         <ul>
             <li><b>Ґайвань</b> або глиняний чайник.</li>
             <li><b>Чахай</b> («чаша справедливості») для змішування настою.</li>
-            <li>Питна вода температурою <i>95 градусів</i>.</li>
+            <li>Кип'ячена питна вода  </li>
         </ul>
 
         <h3>Інструкція крок за кроком:</h3>
@@ -28,6 +28,58 @@
             <li><b>Насолода:</b> Повторюйте процес, збільшуючи час кожного наступного проливу на 5-10 секунд.</li>
         </ol>
     </div>
+    
+    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+        
+        <button id="btn-ritual" style="padding: 10px 20px; background-color: #d2691e; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Розпочати ритуал
+        </button>
+
+        <button id="btn-secret-obj" style="padding: 10px 20px; background-color: #2f4f4f; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Одноразове послання
+        </button>
+        
+    </div>
+<div class="content-box" style="margin-top: 30px; border-top: 2px solid #8b4513; padding-top: 20px;">
+        
+        <h2>Етапи чайної церемонії</h2>
+        <p>Клікніть на будь-який етап, щоб відмітити його як пройдений.</p>
+        
+        <ul id="ceremony-list" style="list-style: none; padding: 0; cursor: pointer;">
+            <li style="padding: 10px; border: 1px solid #ccc; margin-bottom: 5px; border-radius: 4px;">1. Підготовка води та посуду</li>
+            <li style="padding: 10px; border: 1px solid #ccc; margin-bottom: 5px; border-radius: 4px;">2. Промивання чайного листа (нульовий пролив)</li>
+            <li style="padding: 10px; border: 1px solid #ccc; margin-bottom: 5px; border-radius: 4px;">3. Перший пролив (знайомство з ароматом)</li>
+            <li style="padding: 10px; border: 1px solid #ccc; margin-bottom: 5px; border-radius: 4px;">4. Основні проливи (розкриття смаку)</li>
+        </ul>
+
+        <h2 style="margin-top: 30px;">Керування Гайванню</h2>
+        
+        <div id="gaiwan-menu" style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <button data-action="heat" style="padding: 8px 15px; background-color: #eee; border: 1px solid #aaa; border-radius: 4px; cursor: pointer;">🔥 Нагріти</button>
+            <button data-action="wash" style="padding: 8px 15px; background-color: #eee; border: 1px solid #aaa; border-radius: 4px; cursor: pointer;">💧 Промити</button>
+            <button data-action="brew" style="padding: 8px 15px; background-color: #eee; border: 1px solid #aaa; border-radius: 4px; cursor: pointer;">⏳ Заварити</button>
+            <button data-action="pour" style="padding: 8px 15px; background-color: #eee; border: 1px solid #aaa; border-radius: 4px; cursor: pointer;">🍵 Розлити</button>
+        </div>
+        
+        <div id="gaiwan-status" style="padding: 15px; background: #f9f5eb; border-left: 4px solid #8b4513; font-style: italic;">
+            Гайвань порожня і холодна. Що робитимемо?
+        </div>
+    </div>
+    <div class="promo-box" style="margin-top: 30px; text-align: center;">
+    <h2>Секрети чайного майстра </h2>
+    <p>Натисніть на кнопки, щоб дізнатися приховані істини.</p>
+    
+    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+        <button onclick="showSecret1()" style="padding: 10px 20px; background-color: #8b4513; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Секрет №1 
+        </button>
+
+        <button id="btn-secret-2" style="padding: 10px 20px; background-color: #556b2f; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Секрет №2 
+        </button>
+    </div>
+    </div>
 <a href="#start" id="back-to-top">Повернутися вгору</a>
+<script src="script.js"></script> 
 </body>
 </html>

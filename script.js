@@ -146,3 +146,114 @@ function manageFacts() {
         factsArea.after(divider);
     }
 }
+// (onclick="showSecret1()")
+function showSecret1() {
+    alert("Секрет №1: Найкраща вода для пуеру — джерельна вода, нагріта до 95°C.");
+}
+
+// (element.onclick)
+let btnSecret2 = document.getElementById("btn-secret-2");
+
+btnSecret2.onclick = function() {
+    alert("Секрет №2: Ніколи не пийте чай на порожній шлунок, це може нашкодити енергії Ци.");
+};
+
+let btnRitual = document.getElementById("btn-ritual");
+
+if (btnRitual) {
+    function actionOne() {
+        alert("Дія 1: Вода закипіла. Готуємо посуд.");
+    }
+    
+    function actionTwo() {
+        btnRitual.style.backgroundColor = "green";
+        btnRitual.textContent = "Ритуал у процесі...";
+    }
+
+    btnRitual.addEventListener("click", actionOne);
+    btnRitual.addEventListener("click", actionTwo);
+}
+
+let btnSecretObj = document.getElementById("btn-secret-obj");
+
+if (btnSecretObj) {
+    // Створюємо об'єкт
+    let secretMessageObject = {
+        handleEvent: function(event) {
+            let clickedElement = event.currentTarget.tagName; 
+            
+            alert(`Спрацювало на тезі: ${clickedElement}.\nМудрість: Не заварюй пуер окропом, дай воді "подихати".`);
+            
+            btnSecretObj.removeEventListener("click", this);
+            
+            btnSecretObj.style.backgroundColor = "gray";
+            btnSecretObj.textContent = "Послання прочитано";
+            btnSecretObj.style.cursor = "default";
+        }
+    };
+
+    btnSecretObj.addEventListener("click", secretMessageObject);
+}
+// ==========================================
+// 2.1: Делегування подій (Підсвічування списку)
+// ==========================================
+let ceremonyList = document.getElementById("ceremony-list");
+
+if (ceremonyList) {
+    // Ми вішаємо обробник події кліку на ВЕСЬ список (батьківський <ul>), а не на кожен <li> окремо!
+    ceremonyList.addEventListener("click", function(event) {
+        
+        // event.target - це той конкретний елемент, по якому фізично клікнула мишка
+        let target = event.target;
+        
+        // Перевіряємо, чи клік був саме по тегу LI (щоб ігнорувати кліки між рядками)
+        if (target.tagName === 'LI') {
+            
+            // Робимо перемикач: якщо вже підсвічено - знімаємо, якщо ні - фарбуємо
+            if (target.style.backgroundColor === "rgb(210, 105, 30)") { // Це колір #d2691e
+                target.style.backgroundColor = "";
+                target.style.color = "black";
+            } else {
+                target.style.backgroundColor = "#d2691e"; // Теплий чайний колір
+                target.style.color = "white";
+            }
+        }
+    });
+}
+
+// ==========================================
+// 2.2: Патерн "Поведінка" (Меню кнопок з data-action)
+// ==========================================
+let gaiwanMenu = document.getElementById("gaiwan-menu");
+let gaiwanStatus = document.getElementById("gaiwan-status");
+
+if (gaiwanMenu) {
+    // Створюємо "Словник дій". Тут зберігається логіка для кожної кнопки
+    let actions = {
+        heat: function() {
+            gaiwanStatus.innerHTML = "<strong>🔥 Статус:</strong> Посуд прогріто окропом. Можна засипати пуер.";
+        },
+        wash: function() {
+            gaiwanStatus.innerHTML = "<strong>💧 Статус:</strong> Нульовий пролив. Лист промито від пилу, він починає розкриватися.";
+        },
+        brew: function() {
+            gaiwanStatus.innerHTML = "<strong>⏳ Статус:</strong> Чай заварюється... Зачекайте кілька секунд.";
+        },
+        pour: function() {
+            gaiwanStatus.innerHTML = "<strong>🍵 Статус:</strong> Настій розлито по піалах. Приємного чаювання!";
+        }
+    };
+
+    // Знову делегування! Вішаємо ОДИН обробник на всю панель меню
+    gaiwanMenu.addEventListener("click", function(event) {
+        // Зчитуємо атрибут data-action у тієї кнопки, по якій клікнули
+        // В JS атрибути data-* лежать в об'єкті dataset
+        let actionName = event.target.dataset.action;
+        
+        // Якщо клік був по елементу, у якого Є атрибут data-action (тобто по кнопці)
+        if (actionName) {
+            // Знаходимо у нашому "словнику дій" потрібну функцію і одразу викликаємо її ()
+            actions[actionName]();
+        }
+    });
+}
