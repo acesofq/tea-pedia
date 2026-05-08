@@ -27,6 +27,77 @@
     <p>Шу пуер з'явився у 1970-х роках як спроба прискорити процес дозрівання чаю. Завдяки технології «вологого скиртування» чай ферментується за кілька місяців.</p>
     <p>Він має темний, майже чорний колір настою. Смак насичений, часто з деревними, горіховими або земляними відтінками. Це чудовий вибір для тих, хто любить міцні та "густі" напої.</p>
     </div>
+    <div class="content-box" style="margin-top: 40px; border-top: 2px solid #8b4513; padding-top: 20px;">
+        <h2>Полиця чайного майстра </h2>
+        <p>Наведіть мишку на посуд, щоб дізнатися його призначення.</p>
+
+        <div id="shelf-container" style="display: flex; gap: 15px; padding: 20px; background-color: #fdfcbc; border-radius: 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);">
+            
+            <div class="tea-item" 
+                data-name="Чабань" 
+                data-description="Чабань — це чайний столик із піддоном для зливу води. Основа простору для церемонії."
+                style="padding: 20px; background: #d7ccc8; border: 2px solid #8d6e63; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; text-align: center; font-weight: bold; color: #3e2723;">
+                Чабань
+            </div>
+            
+            <div class="tea-item" 
+                data-name="Гайвань" 
+                data-description="Гайвань — чаша з кришкою та блюдцем. Універсальний посуд для заварювання будь-якого чаю."
+                style="padding: 20px; background: #d7ccc8; border: 2px solid #8d6e63; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; text-align: center; font-weight: bold; color: #3e2723;">
+                Гайвань
+            </div>
+            
+            <div class="tea-item" 
+                data-name="Піала" 
+                data-description="Піала — невелика чаша без ручки. Дозволяє насолодитися кольором та смаком напою малими ковтками."
+                style="padding: 20px; background: #d7ccc8; border: 2px solid #8d6e63; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; text-align: center; font-weight: bold; color: #3e2723;">
+                Піала
+            </div>
+            
+            <div class="tea-item" 
+                data-name="Чахай" 
+                data-description="Чахай (Чаша справедливості) — посуд, куди зливають готовий чай, щоб він мав однакову міцність у всіх піалах."
+                style="padding: 20px; background: #d7ccc8; border: 2px solid #8d6e63; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; text-align: center; font-weight: bold; color: #3e2723;">
+                Чахай
+            </div>
+        </div>
+
+        <div id="item-description" style="margin-top: 15px; padding: 15px; min-height: 50px; background: #fff8e1; border: 2px dashed #ffb300; border-radius: 4px; color: #5d4037; font-style: italic; text-align: center; font-size: 16px;">
+            Наведіть на предмет, щоб прочитати опис...
+        </div>
+    </div>
+<div class="content-box" style="margin-top: 40px; border-top: 2px solid #8b4513; padding-top: 20px;">
+    <h2>Етап 2: Сортування чаю </h2>
+    <p>Затисніть ліву кнопку миші на плашці з чаєм і перетягніть її у відповідний кошик.</p>
+
+    <div id="drag-container" style="position: relative; height: 400px; background-color: #f8e2a9; border: 2px dashed #ccc; border-radius: 8px;">
+        
+        <div id="zone-puer" style="position: absolute; top: 20px; left: 20px; width: 40%; height: 150px; background-color: #dcedc8; border: 3px solid #8d6e63; border-radius: 8px; text-align: center; padding-top: 10px; font-weight: bold; color: #3e2723;">
+            Кошик: ПУЕР
+        </div>
+
+        <div id="zone-regular" style="position: absolute; top: 20px; right: 20px; width: 40%; height: 150px; background-color: #fff8e1; border: 3px solid #ffb300; border-radius: 8px; text-align: center; padding-top: 10px; font-weight: bold; color: #ff8f00;">
+            Кошик: ЗВИЧАЙНИЙ ЧАЙ
+        </div>
+
+        <div class="draggable-tea" style="position: absolute; top: 230px; left: 30px; padding: 10px 15px; background: #5d4037; color: white; border-radius: 5px; cursor: grab; user-select: none; z-index: 10;">Шу </div>
+        
+        <div class="draggable-tea" style="position: absolute; top: 230px; left: 160px; padding: 10px 15px; background: #5d4037; color: white; border-radius: 5px; cursor: grab; user-select: none; z-index: 10;">Зелений чай</div>
+        
+        <div class="draggable-tea" style="position: absolute; top: 230px; left: 310px; padding: 10px 15px; background: #5d4037; color: white; border-radius: 5px; cursor: grab; user-select: none; z-index: 10;">Шен </div>
+        
+        <div class="draggable-tea" style="position: absolute; top: 230px; left: 450px; padding: 10px 15px; background: #5d4037; color: white; border-radius: 5px; cursor: grab; user-select: none; z-index: 10;">Чорний чай</div>
+
+        <div class="draggable-tea" style="position: absolute; top: 300px; left: 30px; padding: 10px 15px; background: #5d4037; color: white; border-radius: 5px; cursor: grab; user-select: none; z-index: 10;">Улун </div>
+        
+        <div class="draggable-tea" style="position: absolute; top: 300px; left: 180px; padding: 10px 15px; background: #5d4037; color: white; border-radius: 5px; cursor: grab; user-select: none; z-index: 10;">Білий чай</div>
+        
+        <div class="draggable-tea" style="position: absolute; top: 300px; left: 310px; padding: 10px 15px; background: #5d4037; color: white; border-radius: 5px; cursor: grab; user-select: none; z-index: 10;">Ягідний Чай</div>
+        
+        <div class="draggable-tea" style="position: absolute; top: 300px; left: 470px; padding: 10px 15px; background: #5d4037; color: white; border-radius: 5px; cursor: grab; user-select: none; z-index: 10;">Жовтий чай</div>
+
+    </div>
+</div>
     <h3>Картинка-посилання</h3>
     <p>Натисніть на картинку, щоб відкрити її оригінал у новій вкладці:</p>
 
@@ -40,5 +111,6 @@
     <iframe src="brewing.html" width="50%" height="400" title="Довідник у фреймі" frameborder="1">
     </iframe>
 <a href="#start" id="back-to-top">Повернутися вгору</a>
+<script src="script.js"></script> 
 </body>
 </html>

@@ -154,8 +154,10 @@ function showSecret1() {
 // (element.onclick)
 let btnSecret2 = document.getElementById("btn-secret-2");
 
-btnSecret2.onclick = function() {
+if (btnSecret2) {
+    btnSecret2.onclick = function() {
     alert("Секрет №2: Ніколи не пийте чай на порожній шлунок, це може нашкодити енергії Ци.");
+    }
 };
 
 let btnRitual = document.getElementById("btn-ritual");
@@ -182,7 +184,7 @@ if (btnSecretObj) {
         handleEvent: function(event) {
             let clickedElement = event.currentTarget.tagName; 
             
-            alert(`Спрацювало на тезі: ${clickedElement}.\nМудрість: Не заварюй пуер окропом, дай воді "подихати".`);
+            alert(`Спрацювало на : ${clickedElement}.\nМудрість: Не заварюй пуер окропом, дай воді "подихати".`);
             
             btnSecretObj.removeEventListener("click", this);
             
@@ -194,19 +196,16 @@ if (btnSecretObj) {
 
     btnSecretObj.addEventListener("click", secretMessageObject);
 }
-// ==========================================
-// 2.1: Делегування подій (Підсвічування списку)
-// ==========================================
+
 let ceremonyList = document.getElementById("ceremony-list");
 
 if (ceremonyList) {
-    // Ми вішаємо обробник події кліку на ВЕСЬ список (батьківський <ul>), а не на кожен <li> окремо!
     ceremonyList.addEventListener("click", function(event) {
         
-        // event.target - це той конкретний елемент, по якому фізично клікнула мишка
+       
         let target = event.target;
         
-        // Перевіряємо, чи клік був саме по тегу LI (щоб ігнорувати кліки між рядками)
+       
         if (target.tagName === 'LI') {
             
             // Робимо перемикач: якщо вже підсвічено - знімаємо, якщо ні - фарбуємо
@@ -221,39 +220,136 @@ if (ceremonyList) {
     });
 }
 
-// ==========================================
-// 2.2: Патерн "Поведінка" (Меню кнопок з data-action)
-// ==========================================
 let gaiwanMenu = document.getElementById("gaiwan-menu");
 let gaiwanStatus = document.getElementById("gaiwan-status");
 
 if (gaiwanMenu) {
-    // Створюємо "Словник дій". Тут зберігається логіка для кожної кнопки
     let actions = {
         heat: function() {
-            gaiwanStatus.innerHTML = "<strong>🔥 Статус:</strong> Посуд прогріто окропом. Можна засипати пуер.";
+            gaiwanStatus.innerHTML = "<strong> Статус:</strong> Посуд прогріто окропом. Можна засипати пуер.";
         },
         wash: function() {
-            gaiwanStatus.innerHTML = "<strong>💧 Статус:</strong> Нульовий пролив. Лист промито від пилу, він починає розкриватися.";
+            gaiwanStatus.innerHTML = "<strong> Статус:</strong> Нульовий пролив. Лист промито від пилу, він починає розкриватися.";
         },
         brew: function() {
-            gaiwanStatus.innerHTML = "<strong>⏳ Статус:</strong> Чай заварюється... Зачекайте кілька секунд.";
+            gaiwanStatus.innerHTML = "<strong> Статус:</strong> Чай заварюється... Зачекайте кілька секунд.";
         },
         pour: function() {
-            gaiwanStatus.innerHTML = "<strong>🍵 Статус:</strong> Настій розлито по піалах. Приємного чаювання!";
+            gaiwanStatus.innerHTML = "<strong> Статус:</strong> Настій розлито по піалах. Приємного чаювання!";
         }
     };
 
-    // Знову делегування! Вішаємо ОДИН обробник на всю панель меню
     gaiwanMenu.addEventListener("click", function(event) {
-        // Зчитуємо атрибут data-action у тієї кнопки, по якій клікнули
-        // В JS атрибути data-* лежать в об'єкті dataset
+
         let actionName = event.target.dataset.action;
         
-        // Якщо клік був по елементу, у якого Є атрибут data-action (тобто по кнопці)
         if (actionName) {
-            // Знаходимо у нашому "словнику дій" потрібну функцію і одразу викликаємо її ()
             actions[actionName]();
         }
+    });
+}
+
+// ==========================================
+// ЛАБОРАТОРНА 8: ПОДІЇ МИШІ (mouseover / mouseout)
+// ==========================================
+
+let shelfContainer = document.getElementById("shelf-container");
+let itemDescription = document.getElementById("item-description");
+
+if (shelfContainer) {
+    // 1. Коли мишка ЗАХОДИТЬ (mouseover)
+    shelfContainer.addEventListener("mouseover", function(event) {
+        let target = event.target;
+        let related = event.relatedTarget; // Вимога лаби
+
+        if (target.classList.contains("tea-item")) {
+            // Змінюємо стиль на "Темний пуер"
+            target.style.backgroundColor = "#5d4037";
+            target.style.color = "#ffe082"; // Золотистий текст
+            target.style.transform = "translateY(-5px)";
+
+            // Виводимо опис
+            itemDescription.innerHTML = `<strong>${target.dataset.name}:</strong> ${target.dataset.description}`;
+
+            // Ховаємо relatedTarget у консоль для викладача
+            let from = related ? (related.dataset?.name || related.tagName) : "поза полицею";
+            console.log(`[Mouseover] Ми зайшли на: ${target.dataset.name}. Мишка прийшла з: ${from}`);
+        }
+    });
+
+    // 2. Коли мишка ВИХОДИТЬ (mouseout)
+    shelfContainer.addEventListener("mouseout", function(event) {
+        let target = event.target;
+        let related = event.relatedTarget; // Вимога лаби
+
+        if (target.classList.contains("tea-item")) {
+            // Повертаємо стиль "Глини"
+            target.style.backgroundColor = "#d7ccc8";
+            target.style.color = "#3e2723";
+            target.style.transform = "translateY(0)";
+
+            // Очищуємо опис
+            itemDescription.innerText = "Наведіть на предмет, щоб прочитати опис...";
+
+            // Ховаємо relatedTarget у консоль для викладача
+            let to = related ? (related.dataset?.name || related.tagName) : "поза полицю";
+            console.log(`[Mouseout] Ми покинули: ${target.dataset.name}. Мишка пішла на: ${to}`);
+        }
+    });
+}
+// ==========================================
+// ЛАБОРАТОРНА 8: Drag-and-Drop (Сортування чаю)
+// ==========================================
+
+let teas = document.querySelectorAll(".draggable-tea");
+let dragContainer = document.getElementById("drag-container");
+
+if (teas.length > 0 && dragContainer) {
+    
+    teas.forEach(function(teaItem) {
+        
+        // 1. MOUSEDOWN
+        teaItem.addEventListener("mousedown", function(event) {
+            event.preventDefault(); 
+            
+            // Вбиваємо властивість bottom, щоб уникнути розтягування плашки
+            teaItem.style.bottom = "auto";
+            
+            // Піднімаємо поточний елемент над іншими
+            teas.forEach(t => t.style.zIndex = 10);
+            teaItem.style.zIndex = 1000;
+            teaItem.style.cursor = "grabbing";
+
+            // Математика зміщення
+            let rect = teaItem.getBoundingClientRect();
+            let shiftX = event.clientX - rect.left;
+            let shiftY = event.clientY - rect.top;
+
+            // 2. MOUSEMOVE
+            function onMouseMove(event) {
+                let containerRect = dragContainer.getBoundingClientRect();
+                let newLeft = event.clientX - containerRect.left - shiftX;
+                let newTop = event.clientY - containerRect.top - shiftY;
+
+                teaItem.style.left = newLeft + "px";
+                teaItem.style.top = newTop + "px";
+            }
+
+            document.addEventListener("mousemove", onMouseMove);
+
+            // 3. MOUSEUP
+            document.addEventListener("mouseup", function onMouseUp() {
+                teaItem.style.cursor = "grab";
+                
+                // Просто відчіпляємо події, без зайвих повідомлень
+                document.removeEventListener("mousemove", onMouseMove);
+                document.removeEventListener("mouseup", onMouseUp);
+            });
+        });
+
+        // Блокуємо рідний механізм браузера
+        teaItem.ondragstart = function() {
+            return false;
+        };
     });
 }
